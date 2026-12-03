@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Project Akhir Grafika</string>
+
+    <!-- Menu Screen -->
+    <string name="menu_eyebrow">Grafika Komputer 3D · OpenGL ES</string>
+    <string name="menu_title">Project Akhir Grafika</string>
+    <string name="menu_subtitle">Simulasi pergerakan, rotasi 3D, pencahayaan, dan tumbukan dua jenis objek di dalam arena berbatas.</string>
+    <string name="menu_rules_header">Aturan Simulasi</string>
+    <string name="menu_rule_objects">• Dua jenis objek 3D: Tipe A (Piramida) dan Tipe B (Bola), masing-masing berwarna Biru dan Merah.</string>
+    <string name="menu_rule_same_type">• Tumbukan sejenis: pasangan objek menghilang dari arena dan skor tipe tersebut menjadi 1.</string>
+    <string name="menu_rule_diff_type">• Tumbukan berbeda jenis: kedua objek memantul elastis tanpa mengubah skor.</string>
+    <string name="menu_rule_finish">• Status \"Selesai\" tampil otomatis setelah seluruh objek habis dari arena.</string>
+    <string name="btn_start_simulation_label">Mulai Simulasi</string>
+    <string name="cd_start_simulation">Mulai simulasi arena objek 3D</string>
+    <string name="menu_simulation_coming_soon">Layar simulasi 3D akan tersedia pada tahap berikutnya.</string>
+
+    <!-- Simulation HUD & Controls (Phase 2/3) -->
+    <string name="score_a_format">Skor A = %1$d</string>
+    <string name="score_b_format">Skor B = %1$d</string>
+    <string name="status_finished">Selesai</string>
+    <string name="label_play">Putar</string>
+    <string name="label_pause">Jeda</string>
+    <string name="label_reset">Reset</string>
+    <string name="label_reset_camera">Reset Kamera</string>
+    <string name="label_speed">Kecepatan</string>
+    <string name="cd_arena_3d">Viewport arena simulasi 3D, geser untuk memutar kamera dan cubit untuk zoom</string>
+    <string name="cd_play_pause">Putar atau jeda simulasi</string>
+    <string name="cd_reset_simulation">Ulangi simulasi dari awal</string>
+    <string name="cd_reset_camera">Kembalikan kamera ke posisi awal</string>
+    <string name="cd_speed_slider">Pengatur kecepatan simulasi</string>
+</resources>

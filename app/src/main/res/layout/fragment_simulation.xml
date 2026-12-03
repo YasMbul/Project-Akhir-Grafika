@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/simulation_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface">
+
+    <com.example.projectakhirgrafika.graphics.ArenaGLSurfaceView
+        android:id="@+id/gl_arena_view"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@string/cd_arena_3d"
+        app:layout_constraintBottom_toTopOf="@id/card_hud_panel"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_hud_panel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/spacing_sm"
+        app:cardBackgroundColor="@color/surface_card"
+        app:cardCornerRadius="@dimen/radius_card"
+        app:cardElevation="@dimen/elevation_none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:strokeColor="@color/card_border"
+        app:strokeWidth="@dimen/stroke_card">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/spacing_md">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tv_score_a"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_xs"
+                android:background="@color/accent_blue_container"
+                android:gravity="center"
+                android:paddingVertical="@dimen/spacing_sm"
+                android:textColor="@color/accent_blue"
+                android:textSize="@dimen/text_score"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@id/tv_score_b"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tv_score_b"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_xs"
+                android:background="@color/accent_red_container"
+                android:gravity="center"
+                android:paddingVertical="@dimen/spacing_sm"
+                android:textColor="@color/accent_red"
+                android:textSize="@dimen/text_score"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tv_score_a"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tv_status_selesai"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:background="@color/status_done_bg"
+                android:gravity="center"
+                android:paddingVertical="@dimen/spacing_sm"
+                android:text="@string/status_finished"
+                android:textColor="@color/status_done_text"
+                android:textSize="@dimen/text_status"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_score_a" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tv_speed_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:text="@string/label_speed"
+                android:textColor="@color/on_surface_variant"
+                android:textSize="@dimen/text_body"
+                app:layout_constraintBottom_toBottomOf="@id/slider_speed"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_status_selesai" />
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/slider_speed"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:contentDescription="@string/cd_speed_slider"
+                android:stepSize="0.25"
+                android:value="1.0"
+                android:valueFrom="0.5"
+                android:valueTo="2.5"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tv_speed_label"
+                app:layout_constraintTop_toBottomOf="@id/tv_status_selesai" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_play_pause"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/btn_height_compact"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:layout_marginEnd="@dimen/spacing_xs"
+                android:contentDescription="@string/cd_play_pause"
+                android:text="@string/label_pause"
+                app:cornerRadius="@dimen/radius_button"
+                app:layout_constraintEnd_toStartOf="@id/btn_reset"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/slider_speed" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_reset"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/btn_height_compact"
+                android:layout_marginStart="@dimen/spacing_xs"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:layout_marginEnd="@dimen/spacing_xs"
+                android:contentDescription="@string/cd_reset_simulation"
+                android:text="@string/label_reset"
+                app:cornerRadius="@dimen/radius_button"
+                app:layout_constraintEnd_toStartOf="@id/btn_reset_camera"
+                app:layout_constraintStart_toEndOf="@id/btn_play_pause"
+                app:layout_constraintTop_toBottomOf="@id/slider_speed" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_reset_camera"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/btn_height_compact"
+                android:layout_marginStart="@dimen/spacing_xs"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:contentDescription="@string/cd_reset_camera"
+                android:text="@string/label_reset_camera"
+                app:cornerRadius="@dimen/radius_button"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/btn_reset"
+                app:layout_constraintTop_toBottomOf="@id/slider_speed" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

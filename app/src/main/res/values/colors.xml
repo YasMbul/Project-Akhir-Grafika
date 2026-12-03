@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand & Primary Tokens -->
+    <color name="primary">#1D4ED8</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#DBEAFE</color>
+    <color name="on_primary_container">#1E3A8A</color>
+
+    <!-- Surface & Text Tokens -->
+    <color name="surface">#F8FAFC</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="surface_arena">#0F172A</color>
+    <color name="on_surface">#0F172A</color>
+    <color name="on_surface_variant">#475569</color>
+    <color name="card_border">#CBD5E1</color>
+
+    <!-- 3D Object Accent Tokens -->
+    <color name="accent_blue">#2563EB</color>
+    <color name="accent_blue_container">#DBEAFE</color>
+    <color name="accent_red">#DC2626</color>
+    <color name="accent_red_container">#FEE2E2</color>
+
+    <!-- Status Tokens -->
+    <color name="status_done_bg">#DCFCE7</color>
+    <color name="status_done_text">#166534</color>
+
+    <!-- Base Constants -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
