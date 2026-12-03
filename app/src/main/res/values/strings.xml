@@ -11,6 +11,8 @@
     <string name="menu_rule_same_type">• Tumbukan sejenis: pasangan objek menghilang dari arena dan skor tipe tersebut menjadi 1.</string>
     <string name="menu_rule_diff_type">• Tumbukan berbeda jenis: kedua objek memantul elastis tanpa mengubah skor.</string>
     <string name="menu_rule_finish">• Status \"Selesai\" tampil otomatis setelah seluruh objek habis dari arena.</string>
+    <string name="menu_team_header">Anggota Kelompok 2 (Kelas F)</string>
+    <string name="menu_team_members">• Andrew Liong (2408561051)\n• Ida Bagus Gede Ngurah Kemenuh (2408561063)\n• I Wayan Deasa Putra (2408561072)\n• Anak Agung Mas Mayuri (2408561077)\n• Aurell Evangeline Taolin (2408561082)</string>
     <string name="btn_start_simulation_label">Mulai Simulasi</string>
     <string name="cd_start_simulation">Mulai simulasi arena objek 3D</string>
     <string name="menu_simulation_coming_soon">Layar simulasi 3D akan tersedia pada tahap berikutnya.</string>

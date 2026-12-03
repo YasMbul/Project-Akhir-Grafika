@@ -136,10 +136,34 @@
                     android:text="@string/menu_rule_finish"
                     android:textColor="@color/on_surface_variant"
                     android:textSize="@dimen/text_body"
-                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tv_rule_diff_type" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/tv_team_header"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:text="@string/menu_team_header"
+                    android:textColor="@color/on_surface"
+                    android:textSize="@dimen/text_subtitle"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tv_rule_finish" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/tv_team_members"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:text="@string/menu_team_members"
+                    android:textColor="@color/on_surface_variant"
+                    android:textSize="@dimen/text_body"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tv_team_header" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
         </com.google.android.material.card.MaterialCardView>
