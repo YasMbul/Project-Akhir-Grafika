@@ -32,6 +32,7 @@ public final class ArenaRenderer implements GLSurfaceView.Renderer {
     private final float[] viewMatrix = new float[16];
     private final float[] projMatrix = new float[16];
     private final float[] vpMatrix = new float[16];
+    private final float[] invVpMatrix = new float[16];
     private final float[] modelMatrix = new float[16];
     private final float[] mvpMatrix = new float[16];
     private final float[] invModelMatrix = new float[16];
@@ -56,7 +57,7 @@ public final class ArenaRenderer implements GLSurfaceView.Renderer {
     private int skyProgram;
     private int skyPosHandle;
     private int skyTimeHandle;
-    private int skyResHandle;
+    private int skyInvVpHandle;
     private FloatBuffer skyQuadBuffer;
 
     private PyramidMesh pyramidMesh;
@@ -95,7 +96,7 @@ public final class ArenaRenderer implements GLSurfaceView.Renderer {
         skyProgram = ShaderHelper.createSkyProgram();
         skyPosHandle = GLES20.glGetAttribLocation(skyProgram, "aPosition");
         skyTimeHandle = GLES20.glGetUniformLocation(skyProgram, "uTime");
-        skyResHandle = GLES20.glGetUniformLocation(skyProgram, "uResolution");
+        skyInvVpHandle = GLES20.glGetUniformLocation(skyProgram, "uInvViewProjMatrix");
         float[] skyQuad = {-1f, -1f, 1f, -1f, -1f, 1f, 1f, 1f};
         skyQuadBuffer = ByteBuffer.allocateDirect(skyQuad.length * 4)
                 .order(ByteOrder.nativeOrder())
@@ -149,11 +150,10 @@ public final class ArenaRenderer implements GLSurfaceView.Renderer {
         }
 
         GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT | GLES20.GL_DEPTH_BUFFER_BIT);
-        drawSkyBackground();
-
         cameraController.applyViewMatrix(viewMatrix);
         Matrix.multiplyMM(vpMatrix, 0, projMatrix, 0, viewMatrix, 0);
 
+        drawSkyBackground();
         drawArenaBounds();
         drawTrailsAndParticles(dt);
         drawObjects();
@@ -163,8 +163,9 @@ public final class ArenaRenderer implements GLSurfaceView.Renderer {
         GLES20.glDisable(GLES20.GL_DEPTH_TEST);
         GLES20.glDepthMask(false);
         GLES20.glUseProgram(skyProgram);
+        Matrix.invertM(invVpMatrix, 0, vpMatrix, 0);
         GLES20.glUniform1f(skyTimeHandle, elapsedSec);
-        GLES20.glUniform2f(skyResHandle, (float) viewportWidth, (float) viewportHeight);
+        GLES20.glUniformMatrix4fv(skyInvVpHandle, 1, false, invVpMatrix, 0);
         skyQuadBuffer.position(0);
         GLES20.glEnableVertexAttribArray(skyPosHandle);
         GLES20.glVertexAttribPointer(skyPosHandle, 2, GLES20.GL_FLOAT, false, 8, skyQuadBuffer);

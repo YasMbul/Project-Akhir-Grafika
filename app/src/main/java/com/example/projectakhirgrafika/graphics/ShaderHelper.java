@@ -56,18 +56,19 @@ public final class ShaderHelper {
             "}\n";
 
     private static final String SKY_VERTEX_SHADER =
+            "uniform mat4 uInvViewProjMatrix;\n" +
             "attribute vec2 aPosition;\n" +
-            "varying vec2 vUv;\n" +
+            "varying vec3 vRayDir;\n" +
             "void main() {\n" +
-            "    vUv = aPosition * 0.5 + 0.5;\n" +
+            "    vec4 farPos = uInvViewProjMatrix * vec4(aPosition, 1.0, 1.0);\n" +
+            "    vRayDir = farPos.xyz / max(abs(farPos.w), 0.0001);\n" +
             "    gl_Position = vec4(aPosition, 0.999, 1.0);\n" +
             "}\n";
 
     private static final String SKY_FRAGMENT_SHADER =
             "precision mediump float;\n" +
             "uniform float uTime;\n" +
-            "uniform vec2 uResolution;\n" +
-            "varying vec2 vUv;\n" +
+            "varying vec3 vRayDir;\n" +
             "float hash(vec2 p) {\n" +
             "    p = fract(p * vec2(123.34, 456.21));\n" +
             "    p += dot(p, p + 45.32);\n" +
@@ -94,16 +95,18 @@ public final class ShaderHelper {
             "    return smoothstep(0.14, 0.01, d) * twinkle;\n" +
             "}\n" +
             "void main() {\n" +
-            "    float aspect = uResolution.x / max(uResolution.y, 1.0);\n" +
-            "    vec2 uv = vec2(vUv.x * aspect, vUv.y);\n" +
-            "    vec3 col = mix(vec3(0.010, 0.018, 0.055), vec3(0.032, 0.058, 0.135), vUv.y);\n" +
-            "    float bandPos = (vUv.x * 0.75 + vUv.y * 0.65) - 0.68;\n" +
-            "    float band = exp(-bandPos * bandPos * 16.0);\n" +
-            "    float neb = noise(uv * 3.5) * 0.65 + noise(uv * 7.5 + 4.2) * 0.35;\n" +
-            "    col += vec3(0.11, 0.16, 0.34) * band * neb * 1.1;\n" +
-            "    col += vec3(0.18, 0.11, 0.26) * band * smoothstep(0.45, 0.85, neb) * 0.6;\n" +
-            "    float s1 = starLayer(uv, 26.0, 0.88);\n" +
-            "    float s2 = starLayer(uv + 5.3, 48.0, 0.92) * 0.7;\n" +
+            "    vec3 dir = normalize(vRayDir);\n" +
+            "    float lon = atan(dir.z, dir.x) / 6.2831853 + 0.5;\n" +
+            "    float lat = asin(clamp(dir.y, -1.0, 1.0)) / 3.1415926 + 0.5;\n" +
+            "    vec2 uv = vec2(lon * 2.0, lat);\n" +
+            "    vec3 col = mix(vec3(0.010, 0.018, 0.055), vec3(0.032, 0.058, 0.135), dir.y * 0.5 + 0.5);\n" +
+            "    float bandDot = dot(dir, normalize(vec3(0.45, 0.65, -0.60)));\n" +
+            "    float band = exp(-bandDot * bandDot * 14.0);\n" +
+            "    float neb = noise(uv * 4.0) * 0.65 + noise(uv * 8.5 + 4.2) * 0.35;\n" +
+            "    col += vec3(0.11, 0.16, 0.34) * band * neb * 1.15;\n" +
+            "    col += vec3(0.18, 0.11, 0.26) * band * smoothstep(0.45, 0.85, neb) * 0.65;\n" +
+            "    float s1 = starLayer(uv, 28.0, 0.88);\n" +
+            "    float s2 = starLayer(uv + 5.3, 52.0, 0.92) * 0.7;\n" +
             "    col += vec3(0.88, 0.93, 1.0) * (s1 + s2);\n" +
             "    gl_FragColor = vec4(col, 1.0);\n" +
             "}\n";
